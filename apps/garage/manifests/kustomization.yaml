@@ -7,6 +7,7 @@ resources:
   - sealed-secrets.yaml
   - service.yaml
   - statefulset.yaml
+  - ingress.yaml
 
 configMapGenerator:
   - name: garage-config
