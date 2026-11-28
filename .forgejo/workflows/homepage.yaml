@@ -1,4 +1,4 @@
-name: Build & Release Code-Server
+name: Build & Release Homepage
 
 on:
   push:
