@@ -18,6 +18,23 @@
       "/(^|/)application\\.yaml$/"
     ]
   },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track ghcr.io/immich-app/postgres composite tags (postgres major + vectorchord + pgvector)",
+      "managerFilePatterns": [
+        "/(^|/).*statefulset\\.yaml$/",
+        "/(^|/)application\\.yaml$/"
+      ],
+      "matchStrings": [
+        "ghcr\\.io\\/immich-app\\/postgres:(?<currentValue>\\d+-vectorchord[0-9.]+-pgvectors?[0-9.]+(?:-upgrade)?)"
+      ],
+      "depNameTemplate": "immich-app/postgres",
+      "packageNameTemplate": "ghcr.io/immich-app/postgres",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "regex:^(?<major>\\d+)-vectorchord(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-pgvectors?(?<compatibility>[0-9.]+)(?<revision>-upgrade)?$"
+    }
+  ],
   "packageRules": [
     {
       "matchManagers": ["html", "cdnurl"],
@@ -38,12 +55,19 @@
       "enabled": false
     },
     {
-      "matchPackageNames": "stephanvanlanduyt/coctails",
+      "matchPackageNames": ["stephanvanlanduyt/coctails"],
       "enabled": false
     },
     {
-      "matchPackageNames": "stephanvanlanduyt/spotify",
+      "matchPackageNames": ["stephanvanlanduyt/spotify"],
       "enabled": false
+    },
+    {
+      "matchDepNames": ["immich-app/postgres"],
+      "automerge": false,
+      "prPriority": 10,
+      "labels": ["renovate", "requires-manual-db-migration"],
+      "commitMessageSuffix": "(manual Postgres major-version upgrade required — see migration runbook)"
     }
   ]
 }
