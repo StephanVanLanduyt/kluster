@@ -30,7 +30,7 @@ spec:
         manageCRDs: true
 
         metrics:
-          disableAuth: false
+          disableAuth: true
 
         imagePullSecrets: []
         nameOverride: ""
