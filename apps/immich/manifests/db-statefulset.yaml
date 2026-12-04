@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: newton
       containers:
         - name: postgres
-          image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-pgvector0.8.7-upgrade@sha256:0ea64a51f0357fe92ddcc1883c5a84787de27624000d0557c781bff3fad46e1e
+          image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-pgvector0.8.7@sha256:45a7a4fc8ec1c4a4ef03c2049c03abcb8ca19a06d37f5c8525750f42bf9e8e98
           imagePullPolicy: IfNotPresent
           ports:
             - name: postgres
@@ -28,8 +28,6 @@ spec:
           env:
             - name: PGDATA
               value: /var/lib/postgresql/data
-            - name: PGDATAOLD
-              value: /var/lib/postgresql/old_data
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
@@ -53,9 +51,6 @@ spec:
             - name: data
               mountPath: /var/lib/postgresql/data
               subPath: pgdata
-            - name: data
-              mountPath: /var/lib/postgresql/old_data
-              subPath: old_pgdata/18.bak
             - name: dshm
               mountPath: /dev/shm
           readinessProbe:
