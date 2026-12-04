@@ -37,6 +37,10 @@
   ],
   "packageRules": [
     {
+      "matchManagers": ["ghcr.io/example/homepage"],
+      "enabled": false
+    },
+    {
       "matchManagers": ["html", "cdnurl"],
       "enabled": false
     },
