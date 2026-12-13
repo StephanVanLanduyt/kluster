@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: newton
       containers:
         - name: brave
-          image: lscr.io/linuxserver/brave:1.100.62@sha256:7870b33299721b24945416b9f0424768a9110150720ec5d4c4cfa61c1d912be9
+          image: lscr.io/linuxserver/brave:1.101.63@sha256:de6177961f78070b82c43ae4b72f1a1c424354ce3bed7f071f481f9088b1e45c
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
