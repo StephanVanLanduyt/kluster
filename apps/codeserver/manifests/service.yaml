@@ -4,11 +4,10 @@ metadata:
   name: codeserver-svc
   namespace: codeserver
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: codeserver
   ports:
   - port: 8443
     targetPort: 8443
     name: http
-    nodePort: 30844
