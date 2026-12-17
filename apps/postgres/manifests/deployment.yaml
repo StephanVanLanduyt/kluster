@@ -9,6 +9,7 @@ spec:
   replicas: 1
   strategy:
     type: Recreate
+  progressDeadlineSeconds: 1200
   selector:
     matchLabels:
       app: postgres
@@ -110,7 +111,9 @@ spec:
           startupProbe:
             exec:
               command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d postgres -h 127.0.0.1"]
-            periodSeconds: 5
+            initialDelaySeconds: 15
+            periodSeconds: 60
+            timeoutSeconds: 5
             failureThreshold: 60
           resources:
             requests:
