@@ -9,7 +9,7 @@ spec:
   replicas: 1
   strategy:
     type: Recreate
-  progressDeadlineSeconds:1200
+  progressDeadlineSeconds: 1200
   selector:
     matchLabels:
       app: postgres
