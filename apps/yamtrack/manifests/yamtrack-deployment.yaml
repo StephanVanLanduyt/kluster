@@ -30,13 +30,13 @@ spec:
                 secretKeyRef:
                   name: yamtrack-secrets
                   key: SECRET
-            - name: DB_USER
+            - name: YAMTRACK_DB_USER
               valueFrom:
                 secretKeyRef:
                   name: yamtrack-secrets
-                  key: DB_USER
-            - name: DB_PASSWORD
+                  key: YAMTRACK_DB_USER
+            - name: YAMTRACK_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: yamtrack-secrets
-                  key: DB_PASSWORD
+                  key: YAMTRACK_DB_PASSWORD
