@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: mariadb-initdb
-  namespace: mariadb
+  namespace: uptime-kuma
 data:
   create-databases.sh: |
     #!/bin/bash
@@ -13,7 +13,7 @@ data:
         CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
       CREATE USER IF NOT EXISTS 'kuma'@'%'
-        IDENTIFIED BY '${KUMA_DB_PASSWORD}';
+        IDENTIFIED BY '${UPTIME_KUMA_DB_PASSWORD}';
 
       GRANT ALL PRIVILEGES ON kuma.* TO 'kuma'@'%';
 

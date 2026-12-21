@@ -7,7 +7,7 @@ resources:
   # - apps/_base
   - apps/spotify
   - apps/cocktails
-  - apps/databasus
+  # - apps/databasus
   - apps/gotify
   - apps/uptimekuma
   - apps/nodered
@@ -20,8 +20,7 @@ resources:
   - apps/homepage
   - apps/monitor
   - apps/immich
-  - apps/mariadb
   - infrastructure/volsync
   - infrastructure/snapshotcrds
   - apps/garage
-  - apps/postgres
+  # - apps/postgres

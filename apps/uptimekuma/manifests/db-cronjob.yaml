@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: mariadb-backup
-  namespace: mariadb
+  namespace: uptime-kuma
 spec:
   schedule: "0 3 * * *"
   concurrencyPolicy: Forbid
@@ -35,7 +35,7 @@ spec:
                   STAMP=$(date +%F-%H%M)
                   OUT="/backups/all-databases-${STAMP}.sql.gz"
                   mariadb-dump \
-                    -h mariadb.mariadb.svc.cluster.local \
+                    -h mariadb.uptime-kuma.svc.cluster.local \
                     -uroot -p"$MARIADB_ROOT_PASSWORD" \
                     --all-databases \
                     --single-transaction \

@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mariadb
-  namespace: mariadb
+  namespace: uptime-kuma
 spec:
   replicas: 1
   strategy:
@@ -47,13 +47,13 @@ spec:
             - name: MARIADB_ROOT_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mariadb-secrets
+                  name: uptime-kuma-secrets
                   key: MARIADB_ROOT_PASSWORD
-            - name: KUMA_DB_PASSWORD
+            - name: UPTIME_KUMA_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mariadb-secrets
-                  key: KUMA_DB_PASSWORD
+                  name: uptime-kuma-secrets
+                  key: UPTIME_KUMA_DB_PASSWORD
             - name: MARIADB_AUTO_UPGRADE
               value: "1"
             - name: TZ

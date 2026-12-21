@@ -4,8 +4,12 @@ namespace: uptime-kuma
 
 resources:
   - namespace.yaml
+  - db-configmap.yaml
   - pvc.yaml
+  - db-pvc.yaml
   - deployment.yaml
+  - db-deployment.yaml
+  - db-service.yaml
   - service.yaml
   - ingress.yaml
   - sealed-secrets.yaml
