@@ -35,6 +35,21 @@ spec:
                 secretKeyRef:
                   name: gotify-secrets
                   key: GOTIFY_DEFAULTUSER_PASS
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: gotify-secrets
+                  key: POSTGRES_DB
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: gotify-secrets
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: gotify-secrets
+                  key: POSTGRES_PASSWORD
             - name: GOTIFY_DATABASE_CONNECTION
               valueFrom:
                 secretKeyRef:

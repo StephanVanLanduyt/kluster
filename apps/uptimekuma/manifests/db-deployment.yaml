@@ -26,6 +26,8 @@ spec:
 
       securityContext:
         fsGroup: 999
+        appArmorProfile:
+          type: Unconfined
 
       terminationGracePeriodSeconds: 120
 
@@ -77,8 +79,8 @@ spec:
           startupProbe:
             exec:
               command: ["healthcheck.sh", "--connect", "--innodb_initialized"]
-            periodSeconds: 10
-            failureThreshold: 60     # up to 10 min for first init / auto-upgrade
+            periodSeconds: 5
+            failureThreshold: 36
             timeoutSeconds: 5
           
           readinessProbe:
@@ -91,8 +93,8 @@ spec:
           livenessProbe:
             exec:
               command: ["healthcheck.sh", "--connect", "--innodb_initialized"]
-            periodSeconds: 20
-            failureThreshold: 5
+            periodSeconds: 5
+            failureThreshold: 36
             timeoutSeconds: 5
       volumes:
         - name: data

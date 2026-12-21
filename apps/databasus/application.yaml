@@ -14,6 +14,10 @@ spec:
       values: |
         nodeSelector:
           kubernetes.io/hostname: newton
+        podSecurityContext:
+          fsGroup: 999
+          appArmorProfile:
+            type: Unconfined
         ingress:
           enabled: true
           className: traefik

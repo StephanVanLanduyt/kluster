@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: postgres
-  namespace: postgres
+  name: gotify-db
+  namespace: gotify
 spec:
   type: ClusterIP
   selector:
-    app: postgres
+    app: gotify-db
   ports:
     - name: postgres
       protocol: TCP

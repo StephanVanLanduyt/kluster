@@ -27,15 +27,15 @@ spec:
               cpu: 500m
               memory: 512Mi
           env:
-            - name: COCKTAILS_DB_USER
+            - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
                   name: cocktails-secrets
-                  key: COCKTAILS_DB_USER
-            - name: COCKTAILS_DB_PASSWORD
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: cocktails-secrets
-                  key: COCKTAILS_DB_PASSWORD
+                  key: POSTGRES_PASSWORD
             - name: PG_DSN
-              value: postgresql+psycopg2://$(COCKTAILS_DB_USER):$(COCKTAILS_DB_PASSWORD)@cocktails-db.cocktails.svc.cluster.local:5432/cocktails
+              value: postgresql+psycopg2://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@cocktails-db.cocktails.svc.cluster.local:5432/cocktails

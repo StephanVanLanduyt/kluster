@@ -7,6 +7,9 @@ resources:
   - configmap.yaml
   - sealed-secrets.yaml
   - pvc.yaml
+  - db-pvc.yaml
+  - db-deployment.yaml
+  - db-service.yaml
   - deployment.yaml
   - service.yaml
   - ingress.yaml

@@ -5,7 +5,6 @@ namespace: cocktails
 resources:
   - namespace.yaml
   - pvc.yaml
-  - db-configmap.yaml
   - db.yaml
   - db-svc.yaml
   - sealed-secrets.yaml

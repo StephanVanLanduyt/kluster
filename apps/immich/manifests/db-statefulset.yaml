@@ -18,6 +18,13 @@ spec:
     spec:
       nodeSelector:
         kubernetes.io/hostname: newton
+      securityContext:
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        fsGroupChangePolicy: OnRootMismatch
+        appArmorProfile:
+          type: Unconfined
       containers:
         - name: postgres
           image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-pgvector0.8.7@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3
