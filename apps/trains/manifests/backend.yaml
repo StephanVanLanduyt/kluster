@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trains-backend
+  namespace: trains
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trains-backend
+  template:
+    metadata:
+      labels:
+        app: trains-backend
+    spec:
+      containers:
+        - name: backend
+          image: '192.168.1.4:23000/stephanvanlanduyt/trains-backend:1.0.20261224'
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: trains-secrets
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: trains-secrets
+                  key: POSTGRES_PASSWORD
+            - name: PG_DSN
+              value: postgresql+psycopg://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@trains-db.trains.svc.cluster.local:5432/trains
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3

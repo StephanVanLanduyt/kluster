@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: trains-db
+  namespace: trains
+spec:
+  type: ClusterIP
+  selector:
+    app: trains-db
+  ports:
+    - name: postgres
+      protocol: TCP
+      port: 5432
+      targetPort: 5432

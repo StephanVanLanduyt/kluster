@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trains-frontend
+  namespace: trains
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trains-frontend
+  template:
+    metadata:
+      labels:
+        app: trains-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: '192.168.1.4:23000/stephanvanlanduyt/trains-frontend:1.0.20261224'
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
