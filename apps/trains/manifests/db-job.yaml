@@ -9,26 +9,21 @@ metadata:
 spec:
   backoffLimit: 4
   activeDeadlineSeconds: 600
-
   template:
     metadata:
       labels:
         app: trains-backend-migration
     spec:
       restartPolicy: Never
-
       containers:
         - name: alembic
-          image: '192.168.1.4:23000/stephanvanlanduyt/trains-backend:1.0.20261224'
+          image: '192.168.1.4:23000/stephanvanlanduyt/trains-backend:1.0.20261225'
           imagePullPolicy: IfNotPresent
-
           workingDir: /app
-
           command:
             - alembic
             - upgrade
             - head
-
           env:
             - name: POSTGRES_USER
               valueFrom:
