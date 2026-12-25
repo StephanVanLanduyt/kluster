@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: trains-backend-migrations
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/sync-wave: "-1"
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  backoffLimit: 4
+  activeDeadlineSeconds: 600
+
+  template:
+    metadata:
+      labels:
+        app: trains-backend-migration
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: alembic
+          image: '192.168.1.4:23000/stephanvanlanduyt/trains-backend:1.0.20261224'
+          imagePullPolicy: IfNotPresent
+
+          workingDir: /app
+
+          command:
+            - alembic
+            - upgrade
+            - head
+
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: trains-secrets
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: trains-secrets
+                  key: POSTGRES_PASSWORD
+            - name: PG_DSN
+              value: postgresql+psycopg://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@trains-db.trains.svc.cluster.local:5432/trains

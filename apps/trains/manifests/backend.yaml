@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: trains-backend
   namespace: trains
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   replicas: 1
   selector:

@@ -4,6 +4,7 @@ namespace: trains
 
 resources:
   - namespace.yaml
+  - db-job.yaml
   - db-pvc.yaml
   - db.yaml
   - db-svc.yaml
