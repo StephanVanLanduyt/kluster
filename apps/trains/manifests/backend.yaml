@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: '192.168.1.4:23000/stephanvanlanduyt/trains-backend:1.0.20261227'
+          image: '192.168.1.4:23000/stephanvanlanduyt/trains-backend:1.0.20261227@sha256:5c3304b74b1ee2496f74c764f40aea9a0cacd6b8a40cb87b4ed69f7fe186f10b'
           imagePullPolicy: Always
           ports:
             - name: http
