@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: '192.168.1.4:23000/stephanvanlanduyt/cocktails-backend:1.0.20261227@sha256:5f50b1144de40821cde8dd3c6c18ee63be12ac63dcc1efb488f76c1064e8351e'
+          image: '192.168.1.4:23000/stephanvanlanduyt/cocktails-backend:1.0.20261227'
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
