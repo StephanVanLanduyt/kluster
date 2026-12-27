@@ -1,4 +1,4 @@
-FROM lscr.io/linuxserver/code-server:4.151.0@sha256:79319c17d3ff708aa444eab426651e9979a768388c7e911ea7efb56bc096ac7b
+FROM lscr.io/linuxserver/code-server:4.151.0@sha256:a7793de717dd29d06c4bc15f99ff0a2bd304954592534ae9694f1b87f1b7a1b3
 
 # Define tool versions
 ARG SOPS_VERSION=v3.9.4
