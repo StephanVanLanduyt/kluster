@@ -13,8 +13,6 @@ spec:
       labels:
         app: yamtrack
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: newton
       containers:
         - name: yamtrack
           image: ghcr.io/fuzzygrim/yamtrack:0.26.3@sha256:78497b454b2b52d3b1062f6fd238351d714cff0895db4369e49ace36f4622e75
