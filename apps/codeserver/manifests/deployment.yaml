@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: newton
       containers:
         - name: codeserver
-          image: 192.168.1.4:23000/stephanvanlanduyt/codeserver:1.0.20261227
+          image: 192.168.1.4:23000/stephanvanlanduyt/codeserver:1.0.20261227@sha256:ad793b2aa128650602e45c94f7e57d80dd1cf1acecc7f35631c1c978eb3e307e
           imagePullPolicy: Always
           ports:
             - containerPort: 8443
