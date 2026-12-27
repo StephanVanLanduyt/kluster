@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: '192.168.1.4:23000/stephanvanlanduyt/cocktails-frontend:1.0.20261227'
+          image: '192.168.1.4:23000/stephanvanlanduyt/cocktails-frontend:1.0.20261227@sha256:24fc98e0f2a0923c2767f9ad40c7caf9c353902d473c4665cb0ec74cf7a57bbd'
           imagePullPolicy: Always
           ports:
             - containerPort: 80
