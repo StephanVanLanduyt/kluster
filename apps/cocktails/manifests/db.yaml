@@ -5,6 +5,8 @@ metadata:
   namespace: cocktails
   labels:
     app: cocktails-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "-3"
 spec:
   replicas: 1
   strategy:
