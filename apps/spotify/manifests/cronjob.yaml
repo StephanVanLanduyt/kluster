@@ -17,7 +17,7 @@ spec:
             node-role.kubernetes.io/primary-storage: "true"
           containers:
             - name: spotify-notifier
-              image: '192.168.1.4:23000/stephanvanlanduyt/spotify:1.0.20261227'
+              image: '192.168.1.4:23000/stephanvanlanduyt/spotify:1.0.20261227@sha256:12d8afebecc655ada11e3cf804b8a20983ef5a52dd4297e88d79ec322bbdae59'
               imagePullPolicy: Always
               envFrom:
                 - configMapRef:
