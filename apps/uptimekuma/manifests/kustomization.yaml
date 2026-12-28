@@ -7,6 +7,7 @@ resources:
   - db-configmap.yaml
   - pvc.yaml
   - db-pvc.yaml
+  - ca-configmap.yaml
   - deployment.yaml
   - db-deployment.yaml
   - db-service.yaml
