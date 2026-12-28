@@ -1,0 +1,74 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: ssh://git@192.168.1.4:222/stephanvanlanduyt/kluster.git
+      targetRevision: master
+      path: infrastructure/cert-manager/manifests
+    - repoURL: https://charts.jetstack.io
+      chart: cert-manager
+      targetRevision: v1.22.0
+      helm:
+        releaseName: cert-manager
+        values: |
+          crds:
+            enabled: true
+            keep: true
+
+          replicaCount: 1
+          cainjector:
+            replicaCount: 1
+          webhook:
+            replicaCount: 1
+          podDisruptionBudget:
+            enabled: false
+
+          global:
+            leaderElection:
+              namespace: cert-manager
+
+          prometheus:
+            enabled: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m
+
+  # cainjector writes the webhook CA bundle into these objects at runtime.
+  # Without these rules Argo CD reports the app permanently OutOfSync and,
+  # with selfHeal on, fights cainjector in a loop.
+  ignoreDifferences:
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      name: cert-manager-webhook
+      jsonPointers:
+        - /webhooks/0/clientConfig/caBundle
+    - group: admissionregistration.k8s.io
+      kind: MutatingWebhookConfiguration
+      name: cert-manager-webhook
+      jsonPointers:
+        - /webhooks/0/clientConfig/caBundle
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      jqPathExpressions:
+        - .spec.conversion.webhook.clientConfig.caBundle

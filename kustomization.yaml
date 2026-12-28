@@ -3,7 +3,12 @@ kind: Kustomization
 
 resources:
   - cluster/home/root-application.yaml
+
   - infrastructure/sealed-secrets
+  - infrastructure/volsync
+  - infrastructure/snapshotcrds
+  - infrastructure/cert-manager
+
   # - apps/_base
   - apps/spotify
   - apps/cocktails
@@ -20,7 +25,5 @@ resources:
   - apps/homepage
   - apps/monitor
   - apps/immich
-  - infrastructure/volsync
-  - infrastructure/snapshotcrds
   - apps/garage
   - apps/trains

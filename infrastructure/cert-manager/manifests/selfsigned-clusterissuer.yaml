@@ -1,0 +1,11 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: selfsigned-bootstrap
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  # The only job of this issuer is to sign ONE thing: the root CA below.
+  # A self-signed issuer signs each CSR with the key in that same CSR,
+  # which is exactly the definition of a root certificate.
+  selfSigned: {}
