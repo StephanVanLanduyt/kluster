@@ -8,6 +8,8 @@ resources:
   - nfs-pvc.yaml
   - app-pvc.yaml
   - servertransport.yaml
+  - ca-configmap.yaml
+  - init-script-configmap.yaml
   - deployment.yaml
   - service.yaml
   - ingress.yaml

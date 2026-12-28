@@ -33,11 +33,20 @@ spec:
               name: http
             - containerPort: 3001
               name: https
+          securityContext:
+            capabilities:
+              add: ["SYS_ADMIN"]
           volumeMounts:
             - name: appdata
               mountPath: /config
             - name: nfs-shares
               mountPath: /shares
+            - name: ca
+              mountPath: /ca
+              readOnly: true
+            - name: custom-init
+              mountPath: /custom-cont-init.d
+              readOnly: true
             - name: dshm
               mountPath: /dev/shm
           resources:
@@ -54,6 +63,13 @@ spec:
         - name: nfs-shares
           persistentVolumeClaim:
             claimName: brave-nfs-pvc
+        - name: ca
+          configMap:
+            name: ca
+        - name: custom-init
+          configMap:
+            name: brave-ca-init
+            defaultMode: 0755
         - name: dshm
           emptyDir:
             medium: Memory

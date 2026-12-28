@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: brave-ca-init
+  namespace: brave
+data:
+  import-kluster-ca.sh: |
+    #!/usr/bin/with-contenv bash
+    set -uo pipefail
+    log(){ echo "[kluster-ca] $*"; }
+
+    NSSDB=/config/.local/share/pki/nssdb
+    CA=/ca/ca.crt
+    NICK="Kluster Root CA"
+
+    if [ ! -r "$CA" ]; then log "FATAL: $CA not readable"; exit 0; fi
+    log "importing: $(openssl x509 -in "$CA" -noout -subject 2>/dev/null)"
+      log "sha256: $(openssl x509 -in "$CA" -noout -fingerprint -sha256 2>/dev/null)"
+
+    # certutil ships in libnss3-tools and is not in the base image.
+    if ! command -v certutil >/dev/null 2>&1; then
+      log "certutil absent, installing libnss3-tools"
+      apt-get update -qq && apt-get install -y -qq --no-install-recommends libnss3-tools \
+        || log "WARNING: apt-get failed (no egress?) — NSS import will be skipped"
+    fi
+
+    if command -v certutil >/dev/null 2>&1; then
+      install -d -m 0700 "$NSSDB"
+      [ -f "$NSSDB/cert9.db" ] || certutil -N --empty-password -d "sql:$NSSDB"
+      certutil -D -n "$NICK" -d "sql:$NSSDB" 2>/dev/null || true   # idempotent re-import
+      if certutil -A -n "$NICK" -t "CT,C,C" -i "$CA" -d "sql:$NSSDB"; then
+        log "OK: imported into $NSSDB"
+      else
+        log "ERROR: import failed for $NSSDB"
+      fi
+      certutil -L -d "sql:$NSSDB" | sed 's/^/[kluster-ca]   /'
+      chown -R abc:abc "/config/.local/share/pki" 2>/dev/null || true
+    else
+      log "ERROR: certutil still missing — skipping NSS import"
+    fi
+
+    # OS trust store: makes curl/wget inside the container agree with Brave.
+    install -D -m 0644 "$CA" /usr/local/share/ca-certificates/kluster-ca.crt
+    update-ca-certificates >/dev/null 2>&1 || log "WARNING: update-ca-certificates failed"
+
+    # Chromium enterprise policy (CACertificates, Chromium 131+): a second,
+    # NSS-independent path to trust. Verify at brave://policy whether this
+    # build honours it — treat it as a bonus, not the primary mechanism.
+    B64=$(openssl x509 -in "$CA" -outform der 2>/dev/null | base64 -w0)
+    if [ -n "${B64:-}" ]; then
+      for d in /etc/brave/policies/managed /etc/chromium/policies/managed; do
+        install -d "$d" && printf '{"CACertificates":["%s"]}\n' "$B64" > "$d/kluster-ca.json"
+      done
+      log "wrote CACertificates policy"
+    fi
+
+    log "done"
