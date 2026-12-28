@@ -1,8 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: cert-manager
 
 resources:
   - selfsigned-clusterissuer.yaml
   - root-ca-sealed-secrets.yaml
   - ca-clusterissuer.yaml
+  - wildcard-certificate.yaml
+  - traefik-default-tlsstore.yaml

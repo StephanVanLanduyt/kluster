@@ -9,34 +9,31 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
-  sources:
-    - repoURL: ssh://git@192.168.1.4:222/stephanvanlanduyt/kluster.git
-      targetRevision: master
-      path: infrastructure/cert-manager/manifests
-    - repoURL: https://charts.jetstack.io
-      chart: cert-manager
-      targetRevision: v1.22.0
-      helm:
-        releaseName: cert-manager
-        values: |
-          crds:
-            enabled: true
-            keep: true
+  source:
+    repoURL: https://charts.jetstack.io
+    chart: cert-manager
+    targetRevision: v1.22.0
+    helm:
+      releaseName: cert-manager
+      values: |
+        crds:
+          enabled: true
+          keep: true
 
+        replicaCount: 1
+        cainjector:
           replicaCount: 1
-          cainjector:
-            replicaCount: 1
-          webhook:
-            replicaCount: 1
-          podDisruptionBudget:
-            enabled: false
+        webhook:
+          replicaCount: 1
+        podDisruptionBudget:
+          enabled: false
 
-          global:
-            leaderElection:
-              namespace: cert-manager
+        global:
+          leaderElection:
+            namespace: cert-manager
 
-          prometheus:
-            enabled: false
+        prometheus:
+          enabled: false
   destination:
     server: https://kubernetes.default.svc
     namespace: cert-manager

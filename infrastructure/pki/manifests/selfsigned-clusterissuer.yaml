@@ -5,7 +5,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "0"
 spec:
-  # The only job of this issuer is to sign ONE thing: the root CA below.
+  # The only job of this issuer is to sign ONE thing: the root CA.
   # A self-signed issuer signs each CSR with the key in that same CSR,
   # which is exactly the definition of a root certificate.
   selfSigned: {}

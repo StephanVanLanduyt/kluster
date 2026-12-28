@@ -1,0 +1,41 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wildcard-newton-local
+  # MUST be the namespace Traefik runs in, because a TLSStore can only
+  # reference Secrets in its own namespace.
+  namespace: kube-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  secretName: wildcard-newton-local-tls
+
+  duration: 2160h      # 90d
+  renewBefore: 360h    # 15d
+
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+
+  commonName: "*.newton.local"
+  subject:
+    organizations: ["kluster"]
+
+  dnsNames:
+    - "*.newton.local"
+    - "newton.local"
+
+  ipAddresses:
+    - 192.168.1.4
+    - 192.168.1.5
+
+  usages:
+    - server auth
+    - digital signature
+    - key encipherment
+
+  issuerRef:
+    name: ca
+    kind: ClusterIssuer
+    group: cert-manager.io
