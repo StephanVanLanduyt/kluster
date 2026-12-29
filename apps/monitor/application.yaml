@@ -40,7 +40,8 @@ spec:
               enabled: true
               ingressClassName: traefik
               annotations:
-                traefik.ingress.kubernetes.io/router.entrypoints: web
+                traefik.ingress.kubernetes.io/router.entrypoints: websecure
+                traefik.ingress.kubernetes.io/router.tls: "true"
               hosts:
                 - prometheus.newton.local
               paths:
@@ -48,7 +49,7 @@ spec:
               pathType: Prefix
 
             prometheusSpec:
-              externalUrl: http://prometheus.newton.local
+              externalUrl: https://prometheus.newton.local
               retention: 10d
               retentionSize: "18GiB"
               scrapeInterval: 30s
@@ -222,7 +223,8 @@ spec:
               enabled: true
               ingressClassName: traefik
               annotations:
-                traefik.ingress.kubernetes.io/router.entrypoints: web
+                traefik.ingress.kubernetes.io/router.entrypoints: websecure
+                traefik.ingress.kubernetes.io/router.tls: "true"
               hosts:
                 - grafana.newton.local
               path: /
@@ -231,7 +233,7 @@ spec:
             grafana.ini:
               server:
                 domain: grafana.newton.local
-                root_url: http://grafana.newton.local
+                root_url: https://grafana.newton.local
               users:
                 allow_sign_up: false
               log:
