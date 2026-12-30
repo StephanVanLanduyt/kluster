@@ -17,7 +17,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: alembic
-          image: '192.168.1.4:23000/stephanvanlanduyt/trains-backend:1.0.20261227@sha256:5c3304b74b1ee2496f74c764f40aea9a0cacd6b8a40cb87b4ed69f7fe186f10b'
+          image: '192.168.1.4:23000/stephanvanlanduyt/trains-backend:1.0.20261230@sha256:48fea0f8548eebf04194d56712f14cbf8cbedcfa774cd0fc82a10ab70d68d0b9'
           imagePullPolicy: IfNotPresent
           workingDir: /app
           command:
