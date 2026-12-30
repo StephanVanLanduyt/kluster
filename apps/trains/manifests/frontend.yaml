@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: '192.168.1.4:23000/stephanvanlanduyt/trains-frontend:1.0.20261227@sha256:dbd3e7a4c570dc949974216a189cbc9d7bbdc48b167e244c208c3c5ce75f062d'
+          image: '192.168.1.4:23000/stephanvanlanduyt/trains-frontend:1.0.20261230@sha256:3ffba54acdb7cbf2e7bbb6ef7b0a94f460551cf7ebfd1ab962386f53cfd0cbe8'
           imagePullPolicy: Always
           ports:
             - containerPort: 80
